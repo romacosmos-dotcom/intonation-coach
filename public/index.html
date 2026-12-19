@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Интонация · Студийная проба</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="studio-shell">
+      <header class="top-bar">
+        <div class="title-group">
+          <span class="studio-dot" id="studio-dot" aria-hidden="true"></span>
+          <div>
+            <h1>Интонация</h1>
+            <p class="subtitle" id="contour-name">Плавная волна · Проба ИДЕЯ-1</p>
+          </div>
+        </div>
+        <div class="status-pill" id="status-pill" data-state="idle">Готов</div>
+      </header>
+
+      <section class="metrics-strip" aria-label="Диагностика пробы">
+        <div class="metric-chip">
+          <span class="metric-label">Задержка p95</span>
+          <strong class="metric-value" id="metric-latency">—</strong>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">Отклонение</span>
+          <strong class="metric-value" id="metric-cents">—</strong>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">Среда</span>
+          <strong class="metric-value" id="metric-env">Браузер</strong>
+        </div>
+      </section>
+
+      <section class="stage-card">
+        <canvas id="pitch-canvas" aria-label="Живой график интонации"></canvas>
+
+        <div class="stage-hint" id="stage-hint">
+          Послушай волну или сразу нажми «Петь» — серая линия покажет интонацию, а твой голос
+          пойдёт поверх неё
+        </div>
+
+        <div class="error-overlay hidden" id="error-overlay" role="alert">
+          <h2 id="error-title">Микрофон недоступен</h2>
+          <p id="error-desc"></p>
+          <div class="error-actions">
+            <button type="button" class="btn btn-secondary" id="btn-retry-mic">
+              Попробовать снова
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-copy-url">
+              Скопировать ссылку для браузера
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="controls-dock">
+        <div class="primary-actions">
+          <button type="button" class="btn btn-secondary" id="btn-listen">
+            Послушать эталон
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-sing">
+            Включить микрофон
+          </button>
+        </div>
+
+        <div class="toggles-row">
+          <label class="toggle-pill">
+            <input type="checkbox" id="toggle-octave" checked />
+            <span>Своя октава</span>
+          </label>
+          <label class="toggle-pill">
+            <input type="checkbox" id="toggle-loop" checked />
+            <span>Повтор волны</span>
+          </label>
+          <button type="button" class="pill-action" id="btn-reset">Сбросить</button>
+        </div>
+
+        <div class="upload-bar hidden" id="upload-bar">
+          <span class="upload-text" id="upload-text"></span>
+          <div class="upload-actions">
+            <button type="button" class="pill-action hidden" id="btn-copy-report">
+              Скопировать итог
+            </button>
+            <button type="button" class="pill-action hidden" id="btn-download-wav">
+              WAV
+            </button>
+            <button type="button" class="pill-action hidden" id="btn-retry-upload">
+              Повторить отправку
+            </button>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <audio id="ref-audio" playsinline preload="auto"></audio>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

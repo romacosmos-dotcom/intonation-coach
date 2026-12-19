@@ -1,0 +1,10 @@
+{
+  "name": "intonation-coach",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/edd/*.test.js"
+  }
+}

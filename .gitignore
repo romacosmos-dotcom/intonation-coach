@@ -1,0 +1,11 @@
+.env
+.env.*
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+.edd_tmp/
+probe_logs/
+**/_kopii/
+
+
